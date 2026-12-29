@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purlfin — Knitting &amp; Crochet Row Counter for iPhone and iPad</title>
+<meta name="description" content="Count rows and repeats together, mark your PDF pattern and restore a checkpoint after unraveling. Start one knitting or crochet project for free.">
+<meta name="apple-itunes-app" content="app-id=6743482405">
+<link rel="canonical" href="https://yangminqiu.github.io/purlfin-support/knitting.html">
+<meta property="og:title" content="Purlfin · Which row comes next?">
+<meta property="og:description" content="Keep your row, pattern and notes together. A private knitting and crochet counter for iPhone and iPad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yangminqiu.github.io/purlfin-support/knitting.html">
+<meta property="og:image" content="https://yangminqiu.github.io/purlfin-support/icon.png">
+<meta property="og:image:alt" content="Purlfin’s berry and apricot yarn ball with golden needles">
+<link rel="icon" href="brand.png"><link rel="stylesheet" href="style.css">
+<style>
+body{max-width:69rem;padding:1.6rem clamp(1rem,5vw,3.3rem)}
+nav{flex-wrap:wrap}nav a:first-child{gap:.6rem}
+header,section{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:6%;margin:0;padding:3.5rem 0}
+h1{font-size:clamp(3.2rem,6.45vw,5.2rem);letter-spacing:-.045em;line-height:1;margin:.7rem 0 1.2rem}
+h1 em{color:var(--rose)}p{max-width:44ch}small{font-size:.77rem}
+figure{margin:0;display:grid;justify-items:center;align-items:center;position:relative;isolation:isolate}
+figure:before{content:"";width:100%;aspect-ratio:1;position:absolute;z-index:-1;border:1px dashed var(--rose);border-radius:50%;background:radial-gradient(ellipse at 70% 28%,#ffcb8659,#e6648555 68%,#9b2a572e);box-shadow:inset 0 0 0 8px var(--paper)}
+figure img{display:block;width:72%;max-width:16.2rem;height:auto;border-radius:10%/4.6%;border:4px solid #321b27;box-shadow:0 14px 28px #4e122325}
+.demo{max-width:25rem;border-top:1px dashed var(--hair);margin-top:1.7rem;padding-top:1.1rem}
+output{display:block;font-size:1.05rem;font-weight:650;margin:.32rem 0 .8rem;font-variant-numeric:tabular-nums}
+button{background:var(--rose);color:var(--paper);font:inherit;font-weight:650;padding:.75rem 1rem;border:none;min-height:46px;border-radius:1rem;cursor:pointer}
+button:last-child{color:var(--rose);background:transparent}button:disabled{opacity:.55;cursor:default}
+section{border-top:1px solid var(--hair);grid-template-columns:1fr 1.4fr;gap:10%}
+h2{margin:.3rem 0 1rem;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.035em}
+h3{margin:1.35rem 0 .35rem}
+aside{padding:clamp(1.3rem,4vw,3rem);margin:0}aside p{max-width:65ch}
+@media(max-width:44rem){header,section{grid-template-columns:1fr;gap:2rem;padding:2.4rem 0}section figure{order:1}figure{max-width:23rem;margin:auto;width:100%}h1{font-size:clamp(2.6rem,11.5vw,3.8rem)}}
+</style></head>
+<body><nav><a href="knitting.html"><img src="brand.png" width="48" height="48" alt="">Purlfin</a><a href="./">Support</a></nav>
+<main><header><div>
+<small>Knitting &amp; crochet row counter</small>
+<h1>Which row<br>comes <em>next?</em></h1>
+<p>Put down a scarf on Sunday. Pick it up on Friday with the next row, your pattern and that reminder to switch yarn all in one place.</p>
+<p>For iPhone and iPad. Start free with one project.</p>
+<div class="demo" hidden>
+<small>Try an eight-row repeat</small>
+<output id="position" aria-live="polite" aria-atomic="true">Next up · Row 36 · 4 of 8</output>
+<button id="forward" type="button">Complete row 36</button>
+<button id="undo" type="button" disabled>Undo</button>
+</div></div>
+<figure><img src="Pattern.webp" width="620" height="1348" alt="Heather cowl sample with row 4 highlighted in the stitch chart and row 36 ready to work"></figure>
+</header>
+<section>
+<figure><img loading="lazy" src="Reader.webp" width="620" height="1348" alt="A movable rose guide under round 5 of the Willow cowl PDF pattern"></figure>
+<div><small>Working from a pattern</small>
+<h2>Keep a finger on the line.</h2>
+<p>Import a PDF, zoom in and drag the guide to the line you need. When you come back, the page and marker are right where you left them.</p>
+<h3>Count rows and repeats together</h3><p>Finish one row with a tap. Leave a cue for every fourth row of a repeat, or keep a note for the whole sleeve.</p>
+<h3>Unravel without doing the math</h3><p>Save a checkpoint before starting a tricky section. Preview the row, then restore the count, notes and pattern position together. Undo if you change your mind.</p>
+</div></section>
+<aside><small>One scarf or a whole basket</small>
+<h2>Start with a free project.</h2>
+<p>Keep one personal project, one checkpoint, PDF import and project backups for free. Explore the Heather cowl practice chart separately.</p>
+<p><b>Purlfin Lifetime</b> adds more projects, extra checkpoints and reusable section templates for a single US$7.99 purchase in the US. Local prices vary. No subscription.</p>
+<p>Projects stay on your device. No account or ads. Export a backup before switching devices.</p>
+<a href="./">Read the getting started guide</a></aside></main>
+<footer>© 2026 Mingqiu Yang <a href="./">Support</a><a href="privacy.html">Privacy</a></footer>
+<script>
+const next = document.querySelector('#forward'), back = document.querySelector('#undo'), label = document.querySelector('#position');
+let row = 36;
+function render(){
+  label.textContent = 'Next up · Row ' + row + ' · ' + ((row - 1) % 8 + 1) + ' of 8';
+  next.textContent = 'Complete row ' + row;
+  back.disabled = row <= 36;
+}
+next.onclick = () => {row++; render()};
+back.onclick = () => {if (row > 36) row--; render()};
+render();
+document.querySelector('.demo').hidden = false;
+</script></body></html>
